@@ -9,13 +9,14 @@ class Rock {
     radius = r;
     position = new PVector(0, 0);
     velocity = new PVector(0, 0);
-    acceleration = new PVector(0, 0.03f);
+    acceleration = new PVector(0, 0.05f);
     outline = new float[8];
   }
 
   void update() {
-    velocity.add(acceleration);
-    position.add(velocity);
+velocity.add(acceleration);
+velocity.y = constrain(velocity.y, 0, 7);
+position.add(velocity);
 
     // Recycle the rock only after its entire shape leaves the window.
     if (position.y > height + radius) {
@@ -39,8 +40,8 @@ class Rock {
 
   void reset() {
     position.set(random(radius, width - radius), random(-250, -30));
-    velocity.set(0, random(2, 4));
-    acceleration.set(0, 0.03f);
+    velocity.set(0, random(2, 5));
+    acceleration.set(0, 0.05f);
 
     // Choose a new irregular outline once, not every frame.
     for (int i = 0; i < outline.length; i++) {
