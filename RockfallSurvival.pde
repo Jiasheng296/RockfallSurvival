@@ -107,20 +107,20 @@ void restartGame() {
 }
 
 void keyPressed() {
-  if (gameState != PLAYING) {
-    if (key == 'r' || key == 'R') {
-      restartGame();
-    }
+  if (key == 'r' || key == 'R') {
+    restartGame();
     return;
   }
 
-  // Separate flags allow continuous movement while a key is held.
+  if (gameState != PLAYING) {
+    return;
+  }
+
   if (key == CODED) {
     if (keyCode == LEFT) moveLeft = true;
     if (keyCode == RIGHT) moveRight = true;
   }
 }
-
 void keyReleased() {
   if (key == CODED) {
     if (keyCode == LEFT) moveLeft = false;
