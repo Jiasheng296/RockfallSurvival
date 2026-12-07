@@ -16,16 +16,16 @@ class Player {
 
   void update() {
     acceleration.set(0, 0);
-    if (moveLeft) acceleration.x -= 0.6f;
-    if (moveRight) acceleration.x += 0.6f;
+    if (moveLeft) acceleration.x -= 0.8f;
+    if (moveRight) acceleration.x += 0.8f;
 
     // Integrate acceleration and slow down when no direction is held.
     velocity.add(acceleration);
     if (acceleration.x == 0) {
-      velocity.x *= 0.85f;
+      velocity.x *= 0.75f;
       if (abs(velocity.x) < 0.01f) velocity.x = 0;
     }
-    velocity.x = constrain(velocity.x, -4, 4);
+    velocity.x = constrain(velocity.x, -6, 6);
     position.add(velocity);
 
     // Keep the entire player within the window.
